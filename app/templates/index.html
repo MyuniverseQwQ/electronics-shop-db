@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Все таблицы базы данных</h2>
+<div class="grid">
+  {% for key, meta in tables.items() %}
+    <a class="card" href="{{ url_for('list_rows', table=key) }}">
+      <strong>{{ meta.title }}</strong><br>
+      <small>{{ key }}</small>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}
